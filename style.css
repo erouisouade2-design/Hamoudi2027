@@ -1,0 +1,238 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #ffc1d9, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 30px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 35px 20px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid white;
+    border-radius: 30px;
+    box-shadow: 0 15px 50px rgba(190, 70, 120, 0.18);
+    backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 2;
+}
+
+.top-heart {
+    font-size: 48px;
+    color: #e84c89;
+    animation: pulse 1.5s infinite;
+}
+
+.small-title {
+    color: #c24d7d;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #a92e64;
+    font-size: clamp(30px, 7vw, 48px);
+    margin: 10px 0;
+}
+
+h1 span {
+    color: #ec5b9a;
+}
+
+.subtitle {
+    color: #a84c76;
+    margin-bottom: 35px;
+    font-size: 17px;
+}
+
+.envelope {
+    width: 220px;
+    height: 150px;
+    margin: 20px auto 30px;
+    position: relative;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #e978a6;
+    border-radius: 8px;
+}
+
+.letter {
+    position: absolute;
+    width: 88%;
+    height: 90%;
+    left: 6%;
+    bottom: 5px;
+    background: white;
+    border-radius: 8px;
+    transition: transform 1s ease;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-content {
+    text-align: center;
+    color: #b43c70;
+    font-size: 12px;
+}
+
+.letter-content h2 {
+    font-size: 20px;
+}
+
+.heart {
+    font-size: 25px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f18bb5;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+    border-radius: 8px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 75%;
+    background: #d95791;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-100px);
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg, #ed6da5, #c83e7c);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 7px 20px #e99abc;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+.message {
+    display: none;
+    margin-top: 35px;
+    padding: 25px 15px;
+    background: #fff7fa;
+    border-radius: 22px;
+    border: 1px solid #ffd0e1;
+    animation: appear 1s ease forwards;
+}
+
+.message.show {
+    display: block;
+}
+
+.message h2 {
+    color: #b53670;
+    font-size: 23px;
+    margin: 15px 0 25px;
+}
+
+.message p {
+    color: #8e345c;
+    font-size: 17px;
+    line-height: 2.3;
+    margin: 10px 0;
+}
+
+.sparkle {
+    font-size: 25px;
+}
+
+.final-heart {
+    font-size: 45px;
+    color: #e84c89;
+    margin: 15px;
+    animation: pulse 1s infinite;
+}
+
+.message h3 {
+    color: #c24d7d;
+    font-family: 'Playfair Display', serif;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #bd6389;
+    font-size: 12px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.2); }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 15px;
+    }
+
+    .message p {
+        font-size: 15px;
+    }
+}
